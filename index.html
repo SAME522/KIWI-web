@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIWI 웹</title>
 <meta name="description" content="한국어로 요청하면 브라우저 AI가 검색어로 바꿔 공개 사진과 데이터셋을 찾아 zip으로 받아 주는 사이트">
-<link rel="icon" href="kiwi-face.png">
+<link rel="icon" href="kiwi-paw.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <style>
 /* Layout: 상단 바(로고·탭·계정) + 왼쪽 픽셀 키위 안내 + 오른쪽 작업 영역. 밝은 크림·노랑·주황 톤 */
 :root{
-  --bg:#FFFBF3; --surface:#FFFFFF; --surface-2:#FFF5DF; --line:#F2E4C6;
-  --ink:#4A3423; --ink-2:#8A7052; --yellow:#FFD34E; --yellow-soft:#FFF1BF;
-  --orange:#F28C28; --orange-ink:#C9661A; --pipe:#EBCB94; --cream:#FFFDF8; --good:#4E9A3E; --bad:#D0553A;
-  --shadow:0 6px 20px rgba(201,132,40,.10);
+  --bg:#FFFDF8; --surface:#FFFFFF; --surface-2:#FFF9EB; --line:#F6EBD3;
+  --ink:#4A3423; --ink-2:#8A7052; --yellow:#FFD34E; --yellow-soft:#FFF6D3;
+  --orange:#F28C28; --orange-ink:#C9661A; --pipe:#F3DCAE; --cream:#FFFDF8; --good:#4E9A3E; --bad:#D0553A;
+  --shadow:0 6px 20px rgba(201,132,40,.07);
   --display:"Jua","Noto Sans KR",system-ui,sans-serif;
   --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -140,7 +140,6 @@ details pre{margin-top:10px;max-height:260px}
 .collect svg{width:100%;max-width:600px;margin:0 auto;height:auto;display:block}
 .collect text{font-family:var(--display)}
 .collect .t-b{font-size:16px;fill:var(--ink)} .collect .t-s{font-size:12px;fill:var(--ink-2);font-family:inherit}
-.collect image[href$="kiwi-face.png"]{image-rendering:pixelated}
 .collect .site,.collect .kiwi{fill:var(--surface);stroke:var(--orange);stroke-width:2.5}
 .collect .pipe{fill:none;stroke:var(--pipe);stroke-width:50}
 .collect .pipe-in{fill:none;stroke:var(--surface);stroke-width:40}
@@ -170,7 +169,7 @@ footer{color:var(--ink-2);font-size:12.5px;text-align:center}
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img class="px" src="kiwi-face.png" width="58" height="39" alt=""><div><h1>KI<b>WI</b></h1></div></div>
+    <div class="brand"><img src="kiwi-paw.svg" width="44" height="44" alt=""><div><h1>KI<b>WI</b></h1></div></div>
     <div class="right"><span class="chip" id="ai-chip"><i></i><span>AI 확인 중</span></span></div>
   </header>
   <div class="tabs" role="tablist" aria-label="메뉴">
@@ -179,7 +178,7 @@ footer{color:var(--ink-2);font-size:12.5px;text-align:center}
   </div>
   <div class="main">
     <aside class="guide" id="guide" aria-live="polite">
-      <img class="px bounce" src="kiwi-face.png" width="146" height="99" alt="키위">
+      <img class="bounce" src="kiwi-paw.svg" width="112" height="112" alt="키위 앞발">
       <div class="bubble" id="bubble"><b>안녕! 난 키위야</b>찾고 싶은 사진이나 데이터셋을 적어 줘. 브라우저 AI랑 같이 찾아서 zip으로 묶어 줄게.</div>
     </aside>
     <div class="col">
@@ -442,7 +441,7 @@ function scene(names) {
   const cy = H / 2;
   return { ys, html: `<svg viewBox="0 0 640 ${H}" focusable="false">${links}<g id="movers"></g>${boxes}
     <rect class="kiwi" x="486" y="8" width="140" height="${H - 16}" rx="20"/>
-    <image href="kiwi-face.png" x="521" y="${cy - 46}" width="70" height="47"/>
+    <image href="kiwi-paw.svg" x="526" y="${cy - 58}" width="60" height="60"/>
     <text x="556" y="${cy + 20}" text-anchor="middle" class="t-b">KIWI</text><text x="556" y="${cy + 40}" text-anchor="middle" class="t-s" id="kiwi-count"></text></svg>` };
 }
 const rowsFor = (f, g, h) => ORDER.filter(n => (f && /Openverse|Wikimedia/.test(n)) || (h && n === 'Hugging Face') || (g && n === 'GitHub'));
